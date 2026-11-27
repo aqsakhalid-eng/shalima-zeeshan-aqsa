@@ -46,12 +46,12 @@ img.a,svg.a{pointer-events:none;user-select:none;-webkit-user-drag:none}
   padding:.5em;margin:-.5em;box-sizing:content-box}
 
 /* ---------- cover: the closed envelope ---------- */
-.cover{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;touch-action:none;
+.cover{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:none;
   background:#f4f3f2 url(assets/p1-173.webp) center/cover;transition:opacity .9s ease,visibility .9s}
 .cover.gone{opacity:0;visibility:hidden;pointer-events:none}
-.cover-art{--k:calc(100cqw / var(--aw));position:relative;container-type:inline-size;aspect-ratio:645/584;
-  width:min(100vw - 2 * var(--gut),540px,calc((100vh - 120px) * 645 / 584));cursor:pointer}
-@supports (height:1dvh){.cover-art{width:min(100vw - 2 * var(--gut),540px,calc((100dvh - 120px) * 645 / 584))}}
+.cover-art{--cw:min(100vw - 2 * var(--gut),540px,calc((100vh - 120px) * 645 / 584));--k:calc(var(--cw) / var(--aw));position:relative;
+  width:var(--cw);height:calc(var(--cw) * 584 / 645);cursor:pointer}
+@supports (height:1dvh){.cover-art{--cw:min(100vw - 2 * var(--gut),540px,calc((100dvh - 120px) * 645 / 584))}}
 .zoom{position:absolute;inset:0;transform-origin:50% 45%;animation:photozoom 2.6s cubic-bezier(.16,.8,.3,1) both}
 .cover-art .env,.cover-art .strip{transition:translate 1s cubic-bezier(.5,0,.3,1),opacity .9s ease}
 .cover-art .strip{animation:breathe 6s ease-in-out infinite}
@@ -354,7 +354,8 @@ body.loading .cover,body.loading .cover *{animation-play-state:paused!important}
     const gio = new IntersectionObserver(entries => {
       for (const e of entries) {
         const seen = e.intersectionRect.height, need = Math.min(e.boundingClientRect.height, e.rootBounds ? e.rootBounds.height : 1e9) * 0.9;
-        if (e.isIntersecting && seen >= need) {
+        // fully in view, or already scrolling past the top (a quick flick or a short landscape screen can skip "fully in view")
+        if ((e.isIntersecting && seen >= need) || e.boundingClientRect.top < 0) {
           e.target.querySelectorAll('[data-r]').forEach(el => el.classList.add('in'));
           gio.unobserve(e.target);
         }
@@ -448,7 +449,7 @@ body.loading .cover,body.loading .cover *{animation-play-state:paused!important}
     }).observe(wrap);
   }
 
-  $('.cover-art').addEventListener('click', openInvite);
+  cover.addEventListener('click', openInvite);
   if (location.hash === '#invite') { cover.classList.add('gone'); openInvite(); }
 }
 
