@@ -9,8 +9,9 @@ upload index.html and the assets folder together, keeping the folder structure.
 
 How it works
   - Opens on the closed envelope. Tapping the wax seal or "Click to open" (or the envelope) opens the invitation.
-  - "click to play" on the record starts the music; tap again to stop. While the music plays and the record
-    is scrolled out of view, a small spinning record button appears bottom-right to stop it.
+  - The music starts as soon as the envelope is opened, and the record says "click to pause" / "click to play".
+    Once the record is scrolled past, a small record button bottom-right plays or pauses the music.
+  - The couple's names wait until both are on screen, then animate in together.
   - Sections animate in as you scroll. Visitors who turn on "reduce motion" on their phone get a calm version.
 
 Things you may want to change (all in index.html)
