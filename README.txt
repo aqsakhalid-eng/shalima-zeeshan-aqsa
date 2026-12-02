@@ -15,8 +15,8 @@ How it works
   - Sections animate in as you scroll. Visitors who turn on "reduce motion" on their phone get a calm version.
 
 Things you may want to change (all in index.html)
-  - Music: assets/wedding-music.m4a is your Alfaaz x Madhanya mashup, cut to start at 1:36 (soft fade in, fade out at
-    the end, then it loops back to 1:36). AAC 128 kbps so it loads fast on phones. Replace it with any M4A or MP3
+  - Music: assets/wedding-music.m4a is your Alfaaz x Madhanya mashup, cut to start at 1:36.25 (soft fade in, fade out at
+    the end, then it loops back to 1:36.25). AAC 128 kbps so it loads fast on phones. Replace it with any M4A or MP3
     (update the <audio> src in index.html if the file name changes).
   - Countdown target: the line  const TARGET = new Date('2026-12-24T00:00:00+05:00');
   - Map links: search for maps.app.goo.gl
