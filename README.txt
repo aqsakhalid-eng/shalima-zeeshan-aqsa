@@ -1,4 +1,4 @@
-Aqsa & Zeeshan - wedding invitation website (mobile-first)
+Zeeshan & Aqsa - wedding invitation website (mobile-first)
 
 Files
   index.html   the whole site (layout, fonts, animations, countdown and music are inside)
